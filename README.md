@@ -35,7 +35,3 @@
 **Коротка перевірка перед релізом**
 - Переконайтесь, що у Web UI PythonAnywhere встановлено `DJANGO_SECRET_KEY` у Environment variables.
 - Виконайте `collectstatic` на сервері та налаштуйте Static files mapping у Web panel (`/static/` -> `/home/yourusername/yourrepo/staticfiles`).
-
----
-
-Якщо хочеш, я додам у README також коротку секцію з командами для швидкого деплою (git push, virtualenv, collectstatic) та приклад `.gitignore` — скажи, чи бажаєш це бачити тут.
