@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    {% load static %}
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>{% block title %}{{ title|default:'Django Greeting' }}{% endblock %}</title>
+    <!-- Inline favicon to avoid a 404 when no static favicon file is present -->
+    <link rel="icon" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='64' height='64'><text y='50%' x='50%' dominant-baseline='middle' text-anchor='middle' font-size='48'>🌱</text></svg>">
+    <link rel="stylesheet" href="{% static 'greeting/style.css' %}">
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container">
+        <h1 class="brand">{{ title|default:'Мій сайт' }}</h1>
+        <nav class="main-nav">
+          <ul>
+            {% for href, label in menu %}
+              <li><a href="{{ href }}">{{ label }}</a></li>
+            {% endfor %}
+          </ul>
+        </nav>
+      </div>
+    </header>
+    <main class="container">
+      {% block content %}{% endblock %}
+    </main>
+    <footer class="site-footer">
+      <div class="container">© {% now "Y" %} — Простой Django-проєкт</div>
+    </footer>
+  </body>
+</html>

@@ -32,6 +32,17 @@
   - `ALLOWED_HOSTS` — вкажіть `yourusername.pythonanywhere.com` або використайте змінну оточення `DJANGO_ALLOWED_HOSTS`.
   - `STATIC_ROOT` — директорія, в яку помістить файли `collectstatic`.
 
-**Коротка перевірка перед релізом**
-- Переконайтесь, що у Web UI PythonAnywhere встановлено `DJANGO_SECRET_KEY` у Environment variables.
-- Виконайте `collectstatic` на сервері та налаштуйте Static files mapping у Web panel (`/static/` -> `/home/yourusername/yourrepo/staticfiles`).
+ 
+Я вже додав простий додаток `greeting` з шаблонами і статикою.
+
+Швидка перевірка локально:
+```bash
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+python manage.py migrate
+python manage.py runserver
+```
+Відкрий `http://127.0.0.1:8000/` — має з'явитися гарна сторінка з меню.
+
+Я можу також додати `.gitignore` і оновити `requirements.txt` зі статичними залежностями (наприклад, `whitenoise`) — хочеш, щоб додав це автоматично?
